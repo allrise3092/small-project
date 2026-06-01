@@ -1,0 +1,49 @@
+<div style="display: flex; flex-wrap: wrap; gap: 10px; padding: 20px;">
+  @for (loc of locationArray; track $index) {
+    <button (click)="showWeather(loc)" style="padding: 10px 15px; cursor: pointer; font-weight: bold;">
+      {{ loc.LocationName }}
+    </button>
+  }
+</div>
+
+<hr />
+
+@if (selectedLocation) {
+  <div style="padding: 20px; background-color: #f5f5f5; border-radius: 8px;">
+    <h2>你選擇的區域是：{{ selectedLocation.LocationName }}</h2>
+    <h3>請選擇天氣項目：</h3>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      @for (element of selectedLocation.WeatherElement; track $index) {
+        <button (click)="selectElement(element)" style="padding: 8px 16px; background-color: #e0e0e0; border-radius: 20px; cursor: pointer;">
+          {{ element.ElementName }}
+        </button>
+      }
+    </div>
+  </div>
+}
+
+@if (chosenElement) {
+  <div style="padding: 20px; background-color: #e9ecef; border-radius: 8px; margin-top: 20px; max-height: 400px; overflow-y: auto;">
+    <h3>📊 {{ chosenElement.ElementName }} 預報趨勢：</h3>
+
+    <table style="width: 100%; border-collapse: collapse; background: white;">
+      <thead>
+        <tr style="background-color: #dee2e6;">
+          <th style="padding: 10px; text-align: left; border: 1px solid #ccc;">時間</th>
+          <th style="padding: 10px; text-align: left; border: 1px solid #ccc;">數值</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (t of chosenElement.Time; track $index) {
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ccc;">{{ (t.DataTime||t.StartTime) | date:'yyyy-MM-dd HH:mm'}}</td>
+
+            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; color: #0056b3;">
+                {{ t.ElementValue[0] ? (t.ElementValue[0] | json) : '無資料' }}            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

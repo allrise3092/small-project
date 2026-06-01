@@ -1,0 +1,97 @@
+// src/styles.scss
+
+body {
+  background-image: url('https://nxsnjqfqtwiaoedulnpr.supabase.co/storage/v1/object/public/image/articles/260_6cc2a4beb9df.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  color: #0044ff !important; // 👈 預設改為顯眼的藍色
+  margin: 0;
+  padding: 20px;
+}
+
+/* ==========================================================================
+   🔮 全透明底 ＋ 浪漫淺紫按鈕 ＋ 藍色數據字體（含時間與大括號數值）
+   ========================================================================== */
+
+// 1. 外殼完全透明化
+div, section, article {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+// 2. 行政區與天氣項目按鈕：維持漂亮的「淺紫色」
+button {
+  background-color: rgba(230, 220, 255, 0.7) !important; // 透光浪漫淺紫
+  border: 1px solid rgba(140, 120, 200, 0.3) !important;
+  color: #3b2a63 !important;                               // 按鈕文字用深紫
+  border-radius: 50px !important;
+  padding: 8px 18px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease-in-out;
+  margin: 3px;
+
+  &:hover {
+    background-color: #6c5ce7 !important; // 滑鼠移上去變飽和紫
+    color: #ffffff !important;
+    transform: translateY(-2px);
+  }
+}
+
+// 3. 表格字體全體「染藍」設定
+table, thead, tbody, tr, th, td {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+table {
+  width: 100%;
+  margin-top: 20px;
+
+  // 表頭（文字「時間」、「數值」）
+  th {
+    color: #0044ff !important; // 深藍色表頭
+    font-size: 16px !important;
+    font-weight: bold !important;
+    padding: 14px 10px !important;
+    border-bottom: 2px solid rgba(0, 68, 255, 0.4) !important; // 藍色下劃線
+    text-shadow: 0 1px 2px #fff;
+  }
+
+  // 💡 核心修正：讓時間、以及帶有大括號 {} 的數據通通變成藍色！
+  td {
+    padding: 14px 10px !important;
+    font-size: 15px !important;
+    color: #0044ff !important; // 👈 這裡強制指定最正宗的「藍色」字體！
+    border-bottom: 1px solid rgba(0, 68, 255, 0.1) !important; // 極淡的微藍細分割線
+
+    // 文字發光陰影（防止背景吃字，讓藍字在黃色布丁上更清晰）
+    text-shadow:
+      1px 1px 0px #fff,
+     -1px -1px 0px #fff,
+      1px -1px 0px #fff,
+     -1px 1px 0px #fff,
+      0px 2px 4px rgba(255, 255, 255, 0.9);
+  }
+}
+
+// 頁面主標題文字也一起換成藍色
+h2, h3 {
+  color: #0033cc !important;
+  font-weight: 800 !important;
+  border-left: 4px solid #0044ff; // 藍色裝飾線
+  padding-left: 10px;
+  text-shadow: 0 1px 3px #fff;
+}
+
+hr {
+  display: none !important;
+}
